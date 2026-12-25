@@ -75,9 +75,17 @@ export default function ContactPage() {
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">
                         Phone
                       </p>
-                      <p className="text-sm font-semibold text-[#031430]">
-                        {BRAND.phone}
-                      </p>
+                      <div className="flex flex-col gap-0.5">
+                        {BRAND.phones.map((num) => (
+                          <a
+                            key={num}
+                            href={`tel:${num}`}
+                            className="text-sm font-semibold tabular-nums text-[#031430] transition hover:text-[#0264E2]"
+                          >
+                            {num}
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   </div>
 

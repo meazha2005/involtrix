@@ -3,9 +3,10 @@ export const BRAND = {
   suffix: "TECHNOLOGY",
   fullName: "Involtrix Technology",
   tagline: "Precision Hardware Engineering. From Silicon Concept to Production.",
-  email: "engineering@involtrix.tech",
-  phone: "+91 98400 00000",
-  location: "Hardware R&D Studio • Global Delivery",
+  email: "involtrixtechnology@gmail.com",
+  phones: ["9486310312", "8825632501"] as const,
+  phone: "9486310312",
+  location: "Chennai, Tamilnadu",
   hours: "Mon – Sat · 09:00 – 19:00 IST",
 } as const;
 
@@ -17,6 +18,12 @@ export const SERVICE_OPTIONS = [
   "Prototyping & Bring-Up",
   "DFM, Compliance & Manufacturing",
   "Hardware Audit & Consulting",
+  "Website Development",
+  "Full-Stack Development",
+  "Mobile Application Development",
+  "E-Commerce Solutions",
+  "Custom Software Development",
+  "UI/UX Design",
 ] as const;
 
 export const BUDGET_OPTIONS = [

@@ -531,12 +531,22 @@ export function HomeClient() {
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                   <Link
-                    href="/about"
+                    href="/about#team"
                     className="inline-flex items-center gap-2 rounded-full border border-[#d6e2f2] bg-white px-7 py-4 text-sm font-semibold text-[#031430] transition hover:border-[#00AFFF] hover:text-[#0264E2]"
                   >
-                    Meet Involtrix Lab
+                    Meet Our Team
                   </Link>
                 </div>
+                <p className="mt-7 font-mono text-[11px] text-[#64748b]">
+                  <a href="mailto:involtrixtechnology@gmail.com" className="hover:text-[#0264E2]">
+                    involtrixtechnology@gmail.com
+                  </a>
+                  {" · "}
+                  <a href="tel:9486310312" className="tabular-nums hover:text-[#0264E2]">9486310312</a>
+                  {" / "}
+                  <a href="tel:8825632501" className="tabular-nums hover:text-[#0264E2]">8825632501</a>
+                  {" · Chennai, Tamilnadu"}
+                </p>
               </div>
             </div>
           </Reveal>

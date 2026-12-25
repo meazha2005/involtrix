@@ -16,6 +16,7 @@ import {
   Wifi,
 } from "lucide-react";
 import { Reveal, SectionBadge } from "./Reveal";
+import { SaravananServicesSection } from "./SaravananServicesSection";
 
 const SERVICES = [
   {
@@ -245,6 +246,12 @@ export function ServicesClient() {
                   {s.number} · {s.title.split(" & ")[0]}
                 </a>
               ))}
+              <a
+                href="#digital-solutions-saravanan"
+                className="rounded-full bg-brand-gradient px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:brightness-105"
+              >
+                Digital Solutions by Saravanan
+              </a>
             </motion.div>
           </div>
         </div>
@@ -335,6 +342,9 @@ export function ServicesClient() {
           ))}
         </div>
       </section>
+
+      {/* Personal Services – Saravanan A. */}
+      <SaravananServicesSection />
 
       {/* Engagement Models */}
       <section className="border-t border-[#eef3fa] bg-[#fafcff] py-20 sm:py-24">

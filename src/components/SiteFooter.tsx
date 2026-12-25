@@ -108,15 +108,6 @@ export function SiteFooter() {
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    href="/admin/login"
-                    className="inline-flex items-center gap-1.5 transition hover:text-[#0264E2]"
-                  >
-                    <Lock className="h-3.5 w-3.5" />
-                    Admin Portal
-                  </Link>
-                </li>
               </ul>
             </div>
           </div>
@@ -138,7 +129,21 @@ export function SiteFooter() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#0264E2]" />
-                <span>{BRAND.phone}</span>
+                <span className="flex flex-wrap gap-x-2 gap-y-0.5">
+                  {BRAND.phones.map((num, idx) => (
+                    <span key={num} className="inline-flex items-center gap-2">
+                      <a
+                        href={`tel:${num}`}
+                        className="tabular-nums transition hover:text-[#0264E2]"
+                      >
+                        {num}
+                      </a>
+                      {idx < BRAND.phones.length - 1 && (
+                        <span className="text-[#cbd5e1]">/</span>
+                      )}
+                    </span>
+                  ))}
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#662CF9]" />

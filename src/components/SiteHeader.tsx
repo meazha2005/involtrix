@@ -77,13 +77,6 @@ export function SiteHeader() {
         {/* Actions */}
         <div className="hidden items-center gap-3 md:flex">
           <Link
-            href="/admin/login"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#e2eaf5] bg-white px-3.5 py-2 text-xs font-semibold text-[#3a4a63] transition hover:border-[#00AFFF]/50 hover:text-[#0264E2]"
-          >
-            <Lock className="h-3.5 w-3.5" />
-            Admin
-          </Link>
-          <Link
             href="/contact"
             className="group inline-flex items-center gap-2 rounded-full bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-brand-glow transition hover:brightness-105 active:scale-[0.98]"
           >
@@ -136,13 +129,6 @@ export function SiteHeader() {
               })}
 
               <div className="mt-4 flex flex-col gap-2.5 border-t border-[#edf2f9] pt-4">
-                <Link
-                  href="/admin/login"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#dce6f4] bg-white px-4 py-2.5 text-sm font-semibold text-[#3a4a63]"
-                >
-                  <Lock className="h-4 w-4" />
-                  Admin Login
-                </Link>
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-gradient px-4 py-3 text-sm font-semibold text-white shadow-brand-glow"

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { LiveOscilloscopeVisual } from "./LiveOscilloscopeVisual";
 import { Reveal, SectionBadge } from "./Reveal";
+import { TeamSection } from "./TeamSection";
 
 const VALUES = [
   {
@@ -274,8 +275,11 @@ export function AboutClient() {
         </div>
       </section>
 
+      {/* Leadership & Team (8 members from public/images/peoples) */}
+      <TeamSection />
+
       {/* Multidisciplinary Pods */}
-      <section className="py-20 sm:py-24">
+      <section className="border-t border-[#eef3fa] bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal className="max-w-2xl">
             <SectionBadge label="Multidisciplinary Team" />
