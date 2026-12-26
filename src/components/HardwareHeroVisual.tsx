@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Cpu, Layers, Radio, ShieldCheck, Zap } from "lucide-react";
 
@@ -66,7 +66,19 @@ const LAYERS: StackLayerSpec[] = [
 
 export function HardwareHeroVisual() {
   const [activeLayer, setActiveLayer] = useState<LayerId>("all");
+  const [animateSignals, setAnimateSignals] = useState(false);
   const current = LAYERS.find((l) => l.id === activeLayer) ?? LAYERS[0];
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    setAnimateSignals(finePointer && !reduced && window.innerWidth >= 1024);
+  }, []);
 
   const layerOffset = (target: Exclude<LayerId, "all">, baseY: number) => {
     if (activeLayer === "all") return baseY;
@@ -85,13 +97,13 @@ export function HardwareHeroVisual() {
 
   return (
     <div className="relative mx-auto w-full max-w-[min(100%,540px)]">
-      {/* Soft ambient spectrum halo behind visual (pure CSS, very subtle) */}
+      {/* Soft ambient spectrum halo behind visual (pure radial gradient, zero CSS blur cost) */}
       <div
-        className="pointer-events-none absolute -inset-4 rounded-[44px] bg-[radial-gradient(circle_at_25%_25%,rgba(6,242,255,0.16),transparent_52%),radial-gradient(circle_at_78%_75%,rgba(121,5,194,0.14),transparent_55%)] blur-2xl sm:-inset-6"
+        className="pointer-events-none absolute -inset-4 rounded-[44px] bg-[radial-gradient(circle_at_25%_25%,rgba(6,242,255,0.14),transparent_60%),radial-gradient(circle_at_78%_75%,rgba(121,5,194,0.12),transparent_62%)] sm:-inset-6"
         aria-hidden="true"
       />
 
-      <div className="relative overflow-hidden rounded-[22px] border border-[#dfe8f6] bg-white/95 p-3.5 shadow-[0_30px_70px_-34px_rgba(3,20,48,0.22)] backdrop-blur-sm sm:rounded-[28px] sm:p-5">
+      <div className="relative overflow-hidden rounded-[22px] border border-[#dfe8f6] bg-white p-3.5 shadow-[0_24px_56px_-32px_rgba(3,20,48,0.2)] sm:rounded-[28px] sm:p-5">
         {/* Top instrument strip */}
         <div className="mb-2.5 flex items-center justify-between gap-2 sm:mb-3">
           <div className="flex min-w-0 items-center gap-2">
@@ -144,16 +156,6 @@ export function HardwareHeroVisual() {
                 <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
                 <stop offset="100%" stopColor="#EBF2FA" stopOpacity="0.88" />
               </linearGradient>
-              <filter id="ivx-soft-shadow" x="-15%" y="-15%" width="130%" height="140%">
-                <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#031430" floodOpacity="0.12" />
-              </filter>
-              <filter id="ivx-glow" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="3.5" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
             </defs>
 
             {/* Outer hexagonal orbital guide (echoing the Involtrix emblem) */}
@@ -198,10 +200,14 @@ export function HardwareHeroVisual() {
                 opacity: layerOpacity("power"),
               }}
               transition={{ type: "spring", stiffness: 200, damping: 24 }}
-              filter="url(#ivx-soft-shadow)"
               onClick={() => setActiveLayer("power")}
-              className="cursor-pointer"
+              className="cursor-pointer will-change-transform"
             >
+              <polygon
+                points="250,174 386,240 250,308 114,240"
+                fill="#031430"
+                fillOpacity="0.065"
+              />
               <polygon
                 points="250,152 384,218 250,284 116,218"
                 fill="url(#ivx-plate-power)"
@@ -237,10 +243,14 @@ export function HardwareHeroVisual() {
                 opacity: layerOpacity("pcb"),
               }}
               transition={{ type: "spring", stiffness: 200, damping: 24 }}
-              filter="url(#ivx-soft-shadow)"
               onClick={() => setActiveLayer("pcb")}
-              className="cursor-pointer"
+              className="cursor-pointer will-change-transform"
             >
+              <polygon
+                points="250,156 382,222 250,288 118,222"
+                fill="#031430"
+                fillOpacity="0.07"
+              />
               <polygon
                 points="250,136 384,202 250,268 116,202"
                 fill="url(#ivx-plate-navy)"
@@ -282,21 +292,36 @@ export function HardwareHeroVisual() {
                 strokeOpacity="0.8"
               />
 
-              {/* Animated signal packets traveling along PCB traces */}
-              <circle r="3.2" fill="#06F2FF" filter="url(#ivx-glow)">
-                <animateMotion
-                  dur="3.4s"
-                  repeatCount="indefinite"
-                  path="M150,202 L202,176 L248,199 L298,175 L350,202"
-                />
-              </circle>
-              <circle r="3" fill="#00AFFF" filter="url(#ivx-glow)">
-                <animateMotion
-                  dur="4.1s"
-                  repeatCount="indefinite"
-                  path="M334,216 L288,240 L250,222 L218,238 L168,214"
-                />
-              </circle>
+              {/* Animated signal packets (desktop fine-pointer only; zero idle repaint on mobile/tablet) */}
+              {animateSignals ? (
+                <>
+                  <g>
+                    <circle r="6" fill="#06F2FF" fillOpacity="0.24" />
+                    <circle r="3" fill="#06F2FF" />
+                    <animateMotion
+                      dur="3.4s"
+                      repeatCount="indefinite"
+                      path="M150,202 L202,176 L248,199 L298,175 L350,202"
+                    />
+                  </g>
+                  <g>
+                    <circle r="5.5" fill="#00AFFF" fillOpacity="0.24" />
+                    <circle r="2.8" fill="#00AFFF" />
+                    <animateMotion
+                      dur="4.1s"
+                      repeatCount="indefinite"
+                      path="M334,216 L288,240 L250,222 L218,238 L168,214"
+                    />
+                  </g>
+                </>
+              ) : (
+                <>
+                  <circle cx="248" cy="199" r="5" fill="#06F2FF" fillOpacity="0.25" />
+                  <circle cx="248" cy="199" r="2.5" fill="#06F2FF" />
+                  <circle cx="288" cy="240" r="4.5" fill="#00AFFF" fillOpacity="0.25" />
+                  <circle cx="288" cy="240" r="2.3" fill="#00AFFF" />
+                </>
+              )}
 
               {/* Gold ENIG edge pads */}
               {[0, 1, 2, 3, 4].map((idx) => (
@@ -344,10 +369,14 @@ export function HardwareHeroVisual() {
                 opacity: layerOpacity("rf"),
               }}
               transition={{ type: "spring", stiffness: 200, damping: 24 }}
-              filter="url(#ivx-soft-shadow)"
               onClick={() => setActiveLayer("rf")}
-              className="cursor-pointer"
+              className="cursor-pointer will-change-transform"
             >
+              <polygon
+                points="250,148 372,210 250,272 128,210"
+                fill="#031430"
+                fillOpacity="0.06"
+              />
               <polygon
                 points="250,132 374,194 250,256 126,194"
                 fill="url(#ivx-plate-white)"
@@ -400,10 +429,14 @@ export function HardwareHeroVisual() {
                 opacity: layerOpacity("thermal"),
               }}
               transition={{ type: "spring", stiffness: 200, damping: 24 }}
-              filter="url(#ivx-soft-shadow)"
               onClick={() => setActiveLayer("thermal")}
-              className="cursor-pointer"
+              className="cursor-pointer will-change-transform"
             >
+              <polygon
+                points="250,142 376,206 250,270 124,206"
+                fill="#031430"
+                fillOpacity="0.06"
+              />
               <polygon
                 points="250,126 378,190 250,254 122,190"
                 fill="url(#ivx-shell-top)"

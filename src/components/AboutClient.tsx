@@ -112,7 +112,7 @@ export function AboutClient() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-spectrum-wash pb-20 pt-12 sm:pb-24 sm:pt-16">
         <div
-          className="pointer-events-none absolute inset-0 bg-engineering-lines opacity-55 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_40%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 bg-engineering-lines opacity-35 lg:opacity-55 lg:[mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_40%,transparent_100%)]"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">

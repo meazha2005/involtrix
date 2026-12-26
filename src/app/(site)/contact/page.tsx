@@ -25,7 +25,7 @@ export default function ContactPage() {
     <div className="bg-white">
       <section className="relative overflow-hidden bg-spectrum-wash pb-24 pt-12 sm:pt-16">
         <div
-          className="pointer-events-none absolute inset-0 bg-engineering-lines opacity-55 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,#000_40%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 bg-engineering-lines opacity-35 lg:opacity-55 lg:[mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,#000_40%,transparent_100%)]"
           aria-hidden="true"
         />
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Box, CircuitBoard, Cpu, Factory } from "lucide-react";
 
@@ -45,12 +45,25 @@ const STAGES = [
 
 export function ExplodedStackShowcase() {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const [enableParallax, setEnableParallax] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    setEnableParallax(finePointer && !reduced && window.innerWidth >= 1024);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"],
   });
 
-  // Scroll-linked subtle vertical separation of the 4 stacked hardware plates
+  // Scroll-linked subtle vertical separation (desktop fine-pointer only)
   const y0 = useTransform(scrollYProgress, [0.1, 0.7], [16, -24]);
   const y1 = useTransform(scrollYProgress, [0.1, 0.7], [6, -8]);
   const y2 = useTransform(scrollYProgress, [0.1, 0.7], [-4, 10]);
@@ -60,14 +73,14 @@ export function ExplodedStackShowcase() {
   return (
     <div ref={containerRef} className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
       {/* Left: Scroll-linked exploded architectural planes */}
-      <div className="relative flex min-h-[380px] flex-col items-center justify-center rounded-3xl border border-[#e2eaf5] bg-[radial-gradient(circle_at_50%_50%,#ffffff_0%,#f4f8ff_100%)] p-8 lg:col-span-5">
+      <div className="relative flex min-h-[340px] flex-col items-center justify-center rounded-3xl border border-[#e2eaf5] bg-[radial-gradient(circle_at_50%_50%,#ffffff_0%,#f4f8ff_100%)] p-6 sm:min-h-[380px] sm:p-8 lg:col-span-5">
         <div className="pointer-events-none absolute inset-0 rounded-3xl bg-pcb-grid opacity-50" />
-        <div className="relative z-10 w-full max-w-[320px] space-y-3 py-6">
+        <div className="relative z-10 w-full max-w-[320px] space-y-3 py-4 sm:py-6">
           {STAGES.map((stage, idx) => (
             <motion.div
               key={stage.index}
-              style={{ y: yTransforms[idx] }}
-              className={`relative flex items-center justify-between rounded-2xl border ${stage.border} bg-white/95 px-4 py-3.5 shadow-[0_14px_30px_-18px_rgba(3,20,48,0.25)] backdrop-blur`}
+              style={enableParallax ? { y: yTransforms[idx] } : undefined}
+              className={`relative flex items-center justify-between rounded-2xl border ${stage.border} bg-white px-4 py-3.5 shadow-[0_12px_26px_-18px_rgba(3,20,48,0.22)] ${enableParallax ? "will-change-transform" : ""}`}
             >
               <div className="flex items-center gap-3">
                 <span
@@ -89,7 +102,8 @@ export function ExplodedStackShowcase() {
           ))}
         </div>
         <p className="relative z-10 mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#64748b]">
-          Scroll to inspect full-stack separation
+          <span className="lg:hidden">Integrated full-stack architecture</span>
+          <span className="hidden lg:inline">Scroll to inspect full-stack separation</span>
         </p>
       </div>
 

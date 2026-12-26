@@ -54,7 +54,7 @@ export function AdminLoginClient() {
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-spectrum-wash px-5 py-12">
       <div
-        className="pointer-events-none absolute inset-0 bg-engineering-lines opacity-55 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_35%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-engineering-lines opacity-35 lg:opacity-55 lg:[mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_35%,transparent_100%)]"
         aria-hidden="true"
       />
 

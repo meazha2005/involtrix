@@ -161,7 +161,7 @@ export function SaravananServicesSection() {
       className="relative scroll-mt-24 overflow-hidden border-t border-[#e2eaf5] bg-spectrum-wash py-20 sm:py-24"
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-engineering-lines opacity-45 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_35%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-engineering-lines opacity-30 lg:opacity-45 lg:[mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_35%,transparent_100%)]"
         aria-hidden="true"
       />
 
@@ -181,7 +181,7 @@ export function SaravananServicesSection() {
               <p className="mt-3 font-display text-lg font-medium text-[#0264E2] sm:text-xl">
                 Turning Ideas into Powerful Digital Experiences.
               </p>
-              <div className="mt-5 max-w-2xl rounded-2xl border border-[#e0ebfa] bg-white/90 p-5 shadow-card-soft backdrop-blur-sm">
+              <div className="mt-5 max-w-2xl rounded-2xl border border-[#e0ebfa] bg-white p-5 shadow-card-soft">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748b]">
                   About My Services
                 </p>

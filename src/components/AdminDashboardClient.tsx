@@ -465,7 +465,7 @@ export function AdminDashboardClient({ admin }: { admin: AdminInfo }) {
   return (
     <div className="min-h-screen bg-[#f6f9fc]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#e2eaf5] bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#e2eaf5] bg-white">
         <div className="h-[3px] w-full bg-brand-gradient-h" />
         <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8">
           <div className="flex items-center gap-4">
@@ -847,7 +847,7 @@ export function AdminDashboardClient({ admin }: { admin: AdminInfo }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelected(null)}
-              className="fixed inset-0 bg-[#031430]/30 backdrop-blur-xs"
+              className="fixed inset-0 bg-[#031430]/35"
             />
 
             <motion.aside

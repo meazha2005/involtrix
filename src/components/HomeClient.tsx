@@ -185,7 +185,7 @@ export function HomeClient() {
       {/* 1. HERO SECTION */}
       <section className="relative flex min-h-[calc(100svh-64px)] items-center overflow-hidden bg-spectrum-wash py-6 sm:min-h-[calc(100svh-72px)] sm:py-8 lg:py-6 xl:py-10">
         <div
-          className="pointer-events-none absolute inset-0 bg-engineering-lines opacity-65 [mask-image:radial-gradient(ellipse_75%_68%_at_50%_40%,#000_45%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 bg-engineering-lines opacity-40 lg:opacity-65 lg:[mask-image:radial-gradient(ellipse_75%_68%_at_50%_40%,#000_45%,transparent_100%)]"
           aria-hidden="true"
         />
 

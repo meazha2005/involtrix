@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Lock, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 
 const NAV_ITEMS = [
@@ -20,7 +20,10 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => {
+      const next = window.scrollY > 18;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -35,10 +38,10 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? "border-b border-[#e4ecf7] bg-white/92 backdrop-blur-xl shadow-[0_8px_30px_-20px_rgba(3,20,48,0.18)]"
-          : "border-b border-transparent bg-white/75 backdrop-blur-md"
+          ? "border-b border-[#e4ecf7] bg-white/98 shadow-[0_6px_22px_-18px_rgba(3,20,48,0.2)] lg:bg-white/92 lg:backdrop-blur-md"
+          : "border-b border-transparent bg-white/96 lg:bg-white/82 lg:backdrop-blur-sm"
       }`}
     >
       <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between px-4 sm:h-[72px] sm:px-8">
@@ -104,8 +107,8 @@ export function SiteHeader() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-[#e4ecf7] bg-white/98 backdrop-blur-xl md:hidden"
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-[#e4ecf7] bg-white md:hidden"
           >
             <div className="space-y-1.5 px-5 py-5">
               {NAV_ITEMS.map((item) => {

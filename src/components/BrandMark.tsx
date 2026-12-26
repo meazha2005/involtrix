@@ -43,7 +43,7 @@ export function BrandMark({
           width={iconDims}
           height={iconDims}
           priority
-          className="h-full w-full object-contain drop-shadow-[0_2px_8px_rgba(2,100,226,0.2)]"
+          className="h-full w-full object-contain lg:drop-shadow-[0_2px_6px_rgba(2,100,226,0.16)]"
         />
       </span>
       <span className="flex flex-col leading-none">
