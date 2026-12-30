@@ -250,7 +250,7 @@ export function ServicesClient() {
                 href="#digital-solutions-saravanan"
                 className="rounded-full bg-brand-gradient px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:brightness-105"
               >
-                Digital Solutions by Saravanan
+                Digital Solutions
               </a>
             </motion.div>
           </div>
