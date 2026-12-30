@@ -67,7 +67,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: "tamilarasan-s",
     name: "TAMILARASAN S",
     role: "Chief Mechanical Engineering Officer",
-    image: peopleImg("TAMILARASAN S - Chief Mechanical Engineering Officer.jpeg"),
+    image: peopleImg("TAMILARASAN S - Chief Mechanical Engineering Officer.png"),
     objectPosition: "object-top",
     accent: "from-[#06F2FF] to-[#0264E2]",
     linkedinUrl:
@@ -87,7 +87,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: "mansur-j",
     name: "MANSUR J",
     role: "Chief Marketing Officer",
-    image: peopleImg("MANSUR J - Chief Marketing Officer.jpeg"),
+    image: peopleImg("MANSUR J - Chief Marketing Officer.png"),
     objectPosition: "object-top",
     accent: "from-[#662CF9] to-[#7905C2]",
     linkedinUrl:
